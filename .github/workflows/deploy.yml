@@ -27,16 +27,3 @@ jobs:
           push: true
           tags: ${{ env.IMAGE }}
 
-      - name: Deploy over SSH
-        uses: appleboy/ssh-action@v1
-        with:
-          host: ${{ secrets.SERVER_IP }}
-          username: ubuntu
-          key: ${{ secrets.SSH_KEY }}
-          envs: IMAGE
-          script: |
-            docker pull $IMAGE
-            docker stop todo-app || true
-            docker rm todo-app || true
-            docker run -d --name todo-app --restart unless-stopped \
-              -p 80:3000 -v todo-data:/app/data $IMAGE
